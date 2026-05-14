@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Engagement Agreement</title>
+<style>
+@page { margin: 0; }
+body { font-family: "Times New Roman", Georgia, serif; color: #1a1a1a; font-size: 11pt; line-height: 1.55; margin: 0; padding: 18mm; }
+h1 { font-size: 17pt; color: #0f3460; margin: 0 0 4pt; text-align: center; }
+h2 { font-size: 12pt; color: #0f3460; margin: 16pt 0 6pt; border-bottom: 1px solid #e0e0e0; padding-bottom: 4pt; }
+h3 { font-size: 10.5pt; color: #0f3460; margin: 10pt 0 4pt; }
+p { margin: 5pt 0; text-align: justify; }
+.firm-header { border-bottom: 2px solid #0f3460; padding-bottom: 8pt; margin-bottom: 14pt; }
+.firm-header .name { font-size: 14pt; color: #0f3460; font-weight: bold; }
+.firm-header .meta { font-size: 9.5pt; color: #555; margin-top: 2pt; }
+.confidential { text-align: center; color: #0f3460; font-style: italic; font-weight: bold; margin: 4pt 0 14pt; }
+.box { border: 1px solid #ccc; border-radius: 4pt; padding: 8pt 10pt; background: #fafafa; margin: 6pt 0; }
+.box .heading { font-size: 9.5pt; color: #0f3460; font-weight: bold; text-transform: uppercase; letter-spacing: 0.4pt; margin-bottom: 4pt; }
+.box .body { white-space: pre-line; }
+.signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 30pt; margin-top: 30pt; }
+.sig-block { border-top: 1px solid #333; padding-top: 8pt; min-height: 90pt; }
+.sig-block .role { font-size: 9.5pt; color: #555; }
+.sig-block .name { font-size: 11pt; font-weight: bold; margin-top: 2pt; }
+.sig-img { max-height: 60pt; max-width: 200pt; display: block; margin-bottom: 4pt; }
+.audit { margin-top: 20pt; padding: 10pt; background: #f4f6fa; border-left: 3px solid #0f3460; font-size: 9pt; color: #444; }
+.footer { font-size: 8.5pt; color: #777; text-align: center; margin-top: 24pt; padding-top: 8pt; border-top: 1px solid #e0e0e0; }
+table.team { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6pt 0; }
+table.team th, table.team td { border: 1px solid #d0d0d0; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.team th { background: #f4f6fa; color: #0f3460; }
+</style>
+</head><body>
+
+{{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firm.name}} logo"/>{{/if}}
+
+<div class="firm-header">
+  <div class="name">{{firm.name}}</div>
+  <div class="meta">{{firm.address}}{{#if firm.email}} · {{firm.email}}{{/if}}{{#if firm.phone}} · {{firm.phone}}{{/if}}</div>
+</div>
+
+<p style="font-size:10pt;color:#555">{{#if invitation.internalRef}}<strong>Ref:</strong> {{invitation.internalRef}} &nbsp;&nbsp;|&nbsp;&nbsp; {{/if}}<strong>Date:</strong> {{today}}</p>
+
+<h1>ENGAGEMENT AGREEMENT</h1>
+<p class="confidential">Private &amp; Confidential</p>
+
+<h2>1. Parties</h2>
+<p><strong>Client:</strong> {{client.legalName}}</p>
+{{#if client.isCompany}}{{#if client.contactPerson}}<p><strong>Contact Person:</strong> {{client.contactPerson}}</p>{{/if}}{{/if}}
+<p><strong>Email:</strong> {{client.email}}</p>
+{{#if client.phone}}<p><strong>Phone:</strong> {{client.phone}}</p>{{/if}}
+{{#if client.address}}<p><strong>Address:</strong> {{client.address}}</p>{{/if}}
+<p style="font-size:9.5pt;color:#555;font-style:italic">*Passport copy{{#if client.isCompany}} along with licenses of all companies in UAE associated with the Client{{/if}} {{#if client.isCompany}}are{{else}}is{{/if}} required to be provided by the Client.</p>
+
+<h2>2. Scope of Work</h2>
+<div class="box"><div class="body">{{invitation.scopeOfWork}}</div></div>
+
+<h2>3. Our Team</h2>
+<table class="team">
+  <thead>
+    <tr><th>S. No.</th><th>Name</th><th>Position</th><th>Contact</th><th>Hourly Rate (AED)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Naheed Kadernani</td><td>Partner</td><td>naheedk@kadernanilaw.com</td><td>2,750</td></tr>
+    <tr><td>2</td><td>Eric Alksibati</td><td>Corporate Partner</td><td>corporate@kadernanilaw.com</td><td>2,750</td></tr>
+    <tr><td>3</td><td>Siddhanth Kochhar</td><td>Principal Associate</td><td>siddhanth@kadernanilaw.com</td><td>2,000</td></tr>
+    <tr><td>4</td><td>Naser Mohamad</td><td>Legal Consultant</td><td>nasr@kadernanilaw.com</td><td>2,000</td></tr>
+    <tr><td>5</td><td>Eltagi Elgaili</td><td>Legal Consultant</td><td>eltagi.elgaili@kadernanilaw.com</td><td>2,000</td></tr>
+    <tr><td>6</td><td>Ali Elsayed</td><td>Legal Consultant</td><td>Ali@kadernanilaw.com</td><td>1,750</td></tr>
+    <tr><td>7</td><td>Abdul Aleem Sabri</td><td>Legal Researcher</td><td>abdelalim@kadernanilaw.com</td><td>1,750</td></tr>
+    <tr><td>8</td><td>Sahra Samhat</td><td>Legal Researcher</td><td>smahat@kadernanilaw.com</td><td>1,250</td></tr>
+    <tr><td>9</td><td>Miski Sheikh</td><td>Administrative Assistant</td><td>miskisheikh@kadernanilaw.com</td><td>700</td></tr>
+  </tbody>
+</table>
+<p style="font-size:9.5pt;color:#555;font-style:italic">Note: External counsel may be required to assist in certain aspects of the provision of the Scope of Work in which case we seek your prior written approval before engaging in any such external counsel.</p>
+
+<h2>4. Fees and Payment Terms</h2>
+<p>Our fees are calculated according to the time spent on the Scope of Work by the various members of the Firm as per the hourly rates provided above. However, our fee structure and payment terms for this matter are as follows:</p>
+<div class="box"><div class="body">{{invitation.fees}}</div></div>
+<p>The Fees are exclusive of VAT, and any disbursements which may include any court / arbitration fee, expert&rsquo;s fees, translation charges, costs for procuring transactions, notary fees, hearing rooms, travel, photocopying, scanning, etc., and any other miscellaneous charges shall be charged separately as per actuals.</p>
+
+<h3>4.1 Disbursements and Costs</h3>
+<p>You are responsible for all out-of-pocket expenses, including but not limited to court fees, translation costs, expert fees, courier charges, government fees, notary fees, hearing rooms, travel, photocopying, scanning, etc. We will seek your approval before incurring significant expenses (above AED 3,000). Overdue invoices may incur interest at a rate of 1% per month, and we reserve the right to suspend services until payment is received, subject to UAE law.</p>
+
+<h3>4.2 Fee Estimates</h3>
+<p>Any out-of-pocket estimates provided are for guidance only and are not binding unless expressly agreed as a fixed fee. Government &amp; Translation fees will be billed when needed. All professional fees are payable in advance and are non-refundable.</p>
+
+<h2>5. Confidentiality and Data Protection</h2>
+<h3>5.1 Confidentiality</h3>
+<p>We will maintain the confidentiality of all information you provide, except as required by law, court order, or with your consent, in accordance with Federal Decree-Law No. 34 of 2021 and professional ethics standards.</p>
+<h3>5.2 Data Protection</h3>
+<p>We will process your personal data in compliance with Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data. Your data will be used solely for providing legal services and will not be disclosed to third parties without your consent, except as legally required.</p>
+<h3>5.3 Data Breach Notification</h3>
+<p>In the event of a personal data breach, we will notify you and the UAE Data Office within 72 hours, as required by law.</p>
+<h3>5.4 Client Consent</h3>
+<p>By signing this Agreement, you consent to our processing of your personal data for the purposes of this engagement.</p>
+
+<h2>6. Anti-Money Laundering Compliance</h2>
+<h3>6.1 Due Diligence</h3>
+<p>In accordance with Federal Decree-Law No. 34 of 2021 on Combating Money Laundering and Terrorism Financing, we are required to conduct due diligence on our clients. You agree to provide identification documents (e.g., Emirates ID, passport, trade license) and any additional information requested to comply with these obligations.</p>
+<h3>6.2 Suspicious Activity</h3>
+<p>We are obligated to report any suspicious transactions to the UAE Financial Intelligence Unit (FIU) without notifying you, as required by law.</p>
+
+<h2>7. Termination of Agreement</h2>
+<h3>7.1 Termination by Either Party</h3>
+<p>Either party may terminate this Agreement by providing 14 days&rsquo; written notice, subject to settling any outstanding fees and expenses.</p>
+<h3>7.2 Termination for Cause</h3>
+<p>We may terminate this Agreement immediately if you fail to pay invoices, provide false information, or engage in unlawful conduct. In the event that the Client terminates this Agreement without valid justification after the Firm has commenced work under the agreed Scope of Work, the Client remains liable for the payment of all fees accrued and payable to the Firm.</p>
+<p>The documents are in custody of the Firm and shall be handed over to the Client only upon the conclusion of the matter and settlement of all Fees and expenses. The Firm shall have the right to assign its rights and obligations under this Agreement to any third party.</p>
+
+<h2>8. Limitation of Liability</h2>
+<p>To the extent permitted by UAE law, our liability for any loss or damage arising from our services is limited to the fees paid for the specific matter, except in cases of gross negligence or willful misconduct. We are not liable for losses caused by your failure to provide accurate information, follow our advice, or meet your obligations under this Agreement.</p>
+
+<h2>9. Communication</h2>
+<h3>9.1 Primary Contact</h3>
+<p><strong>Our primary contact for this matter is:</strong> {{invitation.firmContactName}}{{#if invitation.firmContactPhone}}, Phone: {{invitation.firmContactPhone}}{{/if}}{{#if invitation.firmContactEmail}}, Email: {{invitation.firmContactEmail}}{{/if}}.</p>
+<p><strong>Your primary contact is:</strong> {{client.contactPerson}}{{#if client.email}}, Email: {{client.email}}{{/if}}{{#if client.phone}}, Phone: {{client.phone}}{{/if}}.</p>
+<h3>9.2 Electronic Communication</h3>
+<p>We may communicate via email, phone, or WhatsApp, and you acknowledge the inherent risks of electronic communication. We will take reasonable measures to secure our communications.</p>
+
+<h2>10. General Provisions</h2>
+<h3>10.1 Entire Agreement</h3>
+<p>This Agreement constitutes the entire understanding between us and supersedes any prior agreements or understandings.</p>
+<h3>10.2 Amendments</h3>
+<p>No amendments to this Agreement shall be effective unless in writing and signed by both parties.</p>
+<h3>10.3 Severability</h3>
+<p>If any provision of this Agreement is found invalid, the remaining provisions shall remain enforceable.</p>
+<h3>10.4 Force Majeure</h3>
+<p>Neither party shall be liable for delays caused by events beyond their control, such as government restrictions or natural disasters, provided they notify the other party promptly.</p>
+<h3>10.5 Governing Law and Jurisdiction</h3>
+<p>This Agreement and any non-contractual obligations arising out of or in connection with it shall be governed by and construed in accordance with the applicable laws of the United Arab Emirates. The competent courts of the United Arab Emirates shall have exclusive jurisdiction.</p>
+
+<h2>11. Acceptance</h2>
+<p>Please review this engagement letter carefully. By signing below, you confirm your agreement to its terms and authorize us to commence work on your behalf.</p>
+
+<div class="signatures">
+  <div class="sig-block">
+    <div class="role">Signed for and on behalf of {{firm.name}}</div>
+    {{#if firmSignatureUrl}}<img class="sig-img" src="{{firmSignatureUrl}}" alt="Firm signature"/><div class="name">Authorized Partner</div>{{else}}<div class="name">Digitally signed by {{firm.name}}</div>{{/if}}
+    <div class="role">Date: {{today}}</div>
+  </div>
+  <div class="sig-block">
+    <div class="role">Signed by the Client</div>
+    <img class="sig-img" src="{{signature.dataUrl}}" alt="Client signature"/>
+    <div class="name">{{client.legalName}}</div>
+    <div class="role">Date: {{today}}</div>
+  </div>
+</div>
+
+<div class="audit">
+  <strong>Electronic signature audit</strong><br/>
+  Signed at: {{signature.signedAt}} (UTC)<br/>
+  IP address: {{signature.ip}}<br/>
+  Browser: {{signature.userAgent}}<br/>
+  SHA-256 of submission payload: <span style="font-family:monospace">{{signature.hash}}</span>
+</div>
+
+<div class="footer">{{firm.name}} &mdash; Engagement Agreement &mdash; {{today}}</div>
+
+</body></html>

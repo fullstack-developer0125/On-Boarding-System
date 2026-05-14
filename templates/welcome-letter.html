@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Welcome Letter</title>
+<style>
+@page { margin: 0; }
+body { font-family: "Times New Roman", Georgia, serif; color: #1a1a1a; font-size: 12pt; line-height: 1.7; margin: 0; padding: 22mm; }
+h1 { font-size: 18pt; color: #0f3460; margin: 0 0 6pt; }
+.firm-header { border-bottom: 2px solid #0f3460; padding-bottom: 10pt; margin-bottom: 24pt; }
+.firm-header .name { font-size: 15pt; color: #0f3460; font-weight: bold; }
+.firm-header .meta { font-size: 10pt; color: #555; margin-top: 2pt; }
+p { margin: 10pt 0; text-align: justify; }
+h2 { font-size: 13pt; color: #0f3460; margin: 18pt 0 6pt; }
+.salutation { margin-top: 20pt; }
+.signoff { margin-top: 36pt; }
+.signoff .firm-name { font-weight: bold; color: #0f3460; }
+.footer { font-size: 9pt; color: #777; text-align: center; margin-top: 40pt; padding-top: 8pt; border-top: 1px solid #e0e0e0; }
+ul { margin: 8pt 0 8pt 16pt; padding: 0; }
+li { margin: 6pt 0; }
+</style>
+</head><body>
+
+{{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firm.name}} logo"/>{{/if}}
+
+<div class="firm-header">
+  <div class="name">{{firm.name}}</div>
+  <div class="meta">{{firm.address}}{{#if firm.email}} · {{firm.email}}{{/if}}{{#if firm.phone}} · {{firm.phone}}{{/if}}</div>
+</div>
+
+<p style="text-align:right;color:#555">Subject: Welcome to {{firm.name}} &ndash; Thank You for Choosing Us</p>
+<p style="text-align:right;color:#555">{{today}}</p>
+
+<p class="salutation">Dear {{client.legalName}},</p>
+
+<p>On behalf of the entire team at <strong>{{firm.name}}</strong>, I would like to warmly welcome you as our valued client. Thank you for providing the required onboarding documents, signing the Engagement Letter, and for placing your trust in us.</p>
+
+<p>We are truly grateful for the opportunity to represent you and are fully committed to delivering the highest standard of legal services to achieve the best possible outcome for your matter.</p>
+
+<h2>Next Steps</h2>
+<ul>
+  <li>Our accounting team will send you the agreed invoice for the required legal work for settlement.</li>
+  <li>We have already initiated work on your file. Our team will commence initial review and assessment of your provided documents within the next 24 hours.</li>
+  <li>We will keep you regularly updated on all material developments.</li>
+</ul>
+
+<h2>Your Dedicated Team</h2>
+<p>You will be assigned a dedicated legal consultant to work on your file. Please feel free to reach out to him directly at any time. Should you need any assistance, our full team is ready to support you.</p>
+
+<p>We understand that legal matters can be complex and stressful, and we are here to guide you through every step with clarity, professionalism, and dedication.</p>
+
+<p>Once again, welcome aboard. We look forward to a successful partnership and to delivering exceptional results for you.</p>
+
+<p>Please do not hesitate to contact us if you have any questions or require any clarification regarding the engagement or the next steps.</p>
+
+<div class="signoff">
+  <p>Best regards,</p>
+  <p class="firm-name">{{firm.name}}</p>
+</div>
+
+<div class="footer">
+  This welcome letter is part of your onboarding pack. A copy is held on file by the firm
+  and an identical copy has been emailed to {{client.email}}.
+</div>
+
+</body></html>

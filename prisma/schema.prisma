@@ -1,0 +1,59 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-1.0.x", "debian-openssl-1.0.x", "debian-openssl-1.1.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Invitation {
+  id            String    @id @default(cuid())
+  token         String    @unique
+  clientEmail   String
+  clientName    String?
+  fees          String    @db.Text
+  paymentTerms  String    @db.Text
+  scopeOfWork   String    @db.Text
+  serviceType   String?
+  internalRef   String?
+  status        String    @default("pending")
+  createdAt     DateTime  @default(now())
+  openedAt      DateTime?
+  submittedAt   DateTime?
+  submission    Submission?
+
+  @@index([status, createdAt])
+}
+
+model Submission {
+  id                   String   @id @default(cuid())
+  invitationId         String   @unique
+  invitation           Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  formData             String   @db.LongText
+  signatureDataUrl     String   @db.LongText
+  signedIp             String
+  signedAt             DateTime @default(now())
+  signedHash           String
+  userAgent            String?  @db.Text
+  agreementPdfPath     String?
+  welcomeLetterPdfPath String?
+  termsPdfPath         String?
+  declarationPdfPath   String?
+  files                UploadedFile[]
+}
+
+model UploadedFile {
+  id           String   @id @default(cuid())
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  category     String
+  originalName String
+  storedPath   String
+  mimeType     String
+  size         Int
+  uploadedAt   DateTime @default(now())
+
+  @@index([submissionId])
+}

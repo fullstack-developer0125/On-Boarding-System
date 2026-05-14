@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+.env.local
+.env.production
+.env.example
+prisma/dev.db
+prisma/dev.db-journal
+storage/
+*.log
+.DS_Store
+.idea
+.vscode
+README.md
+DEPLOY.md

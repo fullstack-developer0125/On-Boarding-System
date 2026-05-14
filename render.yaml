@@ -1,0 +1,72 @@
+# Render Blueprint — Kadernani & Company Client Onboarding Portal
+# https://render.com/docs/blueprint-spec
+#
+# This file lets Render provision the entire stack in one click:
+#   • Web service (Docker, Node + Chromium)
+#   • Persistent disk for encrypted file storage
+#   • Managed PostgreSQL database
+
+services:
+  - type: web
+    name: kadernani-onboarding
+    runtime: docker
+    region: frankfurt          # Closest EU region to UAE / Dubai
+    plan: standard             # 2 GB RAM — comfortable for Puppeteer
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    disk:
+      name: kadernani-storage
+      mountPath: /data
+      sizeGB: 10               # ~10,000 client packs of 1 MB each
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kadernani-db
+          property: connectionString
+      - key: APP_URL
+        sync: false            # set after first deploy: https://onboarding-kclc.com
+      - key: APP_NAME
+        value: "Kadernani & Company Legal Consultants Ltd"
+      - key: SESSION_SECRET
+        generateValue: true    # Render generates 32-byte hex automatically
+      - key: ENCRYPTION_KEY
+        sync: false            # YOU set: 64 hex chars. NEVER LOSE — files unrecoverable.
+      - key: ADMIN_PASSWORD_HASH
+        sync: false            # YOU set: bcrypt hash with $ escaped as \$
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: STORAGE_DIR
+        value: /data/storage
+      - key: FIRM_NAME
+        value: "Kadernani & Company Legal Consultants Ltd"
+      - key: FIRM_ADDRESS
+        value: "Dubai, United Arab Emirates"
+      - key: FIRM_EMAIL
+        sync: false
+      - key: FIRM_PHONE
+        sync: false
+      - key: FIRM_SIGNATURE_PATH
+        value: "./templates/firm-signature.png"
+      - key: PUPPETEER_EXECUTABLE_PATH
+        value: "/usr/bin/chromium"
+      - key: PUPPETEER_SKIP_DOWNLOAD
+        value: "true"
+
+databases:
+  - name: kadernani-db
+    plan: starter              # $7/month — required for production retention
+    region: frankfurt
+    databaseName: kadernani
+    user: kadernani
+    ipAllowList: []            # only the web service can reach the DB

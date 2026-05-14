@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Client Declaration, Undertaking and Consent</title>
+<style>
+@page { margin: 0; }
+body { font-family: "Times New Roman", Georgia, serif; color: #1a1a1a; font-size: 11pt; line-height: 1.5; margin: 0; padding: 18mm; }
+h1 { font-size: 16pt; color: #0f3460; margin: 0 0 6pt; }
+h2 { font-size: 12pt; color: #0f3460; margin: 14pt 0 4pt; }
+.firm-header { border-bottom: 2px solid #0f3460; padding-bottom: 8pt; margin-bottom: 14pt; }
+.firm-header .name { font-size: 13pt; color: #0f3460; font-weight: bold; }
+.firm-header .meta { font-size: 9.5pt; color: #555; margin-top: 2pt; }
+img.logo { display: block; margin: 0 auto 8pt; max-height: 80pt; max-width: 200pt; }
+p { margin: 5pt 0; text-align: justify; }
+ol, ul { margin: 4pt 0 4pt 16pt; padding: 0; }
+.signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 30pt; margin-top: 24pt; }
+.sig-block { border-top: 1px solid #333; padding-top: 6pt; min-height: 80pt; }
+.sig-block .role { font-size: 9.5pt; color: #555; }
+.sig-block .name { font-size: 11pt; font-weight: bold; margin-top: 2pt; }
+.sig-img { max-height: 60pt; max-width: 200pt; display: block; margin-bottom: 4pt; }
+.audit { margin-top: 18pt; padding: 8pt; background: #f4f6fa; border-left: 3px solid #0f3460; font-size: 9pt; color: #444; }
+.checked { color: #0a7c2f; font-weight: bold; }
+.intro { font-size: 11pt; padding: 8pt 10pt; background: #fafafa; border: 1px solid #e5e7eb; border-radius: 4pt; }
+.footer { font-size: 8.5pt; color: #777; text-align: center; margin-top: 18pt; padding-top: 6pt; border-top: 1px solid #e0e0e0; }
+</style>
+</head><body>
+
+{{#if firmLogoUrl}}<img class="logo" src="{{firmLogoUrl}}" alt="{{firm.name}} logo"/>{{/if}}
+
+<div class="firm-header">
+  <div class="name">{{firm.name}}</div>
+  <div class="meta">{{firm.address}}{{#if firm.email}} · {{firm.email}}{{/if}}{{#if firm.phone}} · {{firm.phone}}{{/if}}</div>
+</div>
+
+<h1>Client Declaration, Undertaking, and Consent</h1>
+<p class="intro">I/We, <strong>{{client.submitterName}}</strong>, hereby declare, confirm, undertake, and consent as follows in connection with my/our engagement with {{firm.name}}:</p>
+
+<h2>1. Truth and Validity of Documents</h2>
+<p>I/We declare and confirm that all documents, information, statements, identification records, corporate documents, financial records, bank documents, source of funds documents, source of wealth documents, and any other materials provided to {{firm.name}} are true, accurate, valid, complete, genuine, and not misleading in any respect.</p>
+<p>I/We further confirm that no document submitted has been forged, altered, falsified, improperly obtained, or submitted with the intention of misleading the firm, any counterparty, authority, bank, regulator, or third party.</p>
+<p>I/We undertake to immediately notify {{firm.name}} in writing if any information or document provided becomes inaccurate, expired, incomplete, misleading, or no longer valid.</p>
+
+<h2>2. Politically Exposed Person Declaration</h2>
+<p>I/We declare and confirm that I/we am/are not a Politically Exposed Person (PEP). I/We further declare that I/we am/are not:</p>
+<ol type="a">
+  <li>a current or former senior public official;</li>
+  <li>a head of state, head of government, minister, deputy minister, senior government official, judge, senior military officer, ambassador, senior executive of a state-owned entity, senior political party official, or equivalent position;</li>
+  <li>a family member of a Politically Exposed Person;</li>
+  <li>a close associate of a Politically Exposed Person;</li>
+  <li>acting for, representing, holding assets for, or conducting transactions on behalf of a Politically Exposed Person; or</li>
+  <li>acting as a nominee, proxy, trustee, agent, representative, front, intermediary, or beneficial owner on behalf of a Politically Exposed Person.</li>
+</ol>
+<p>I/We undertake to immediately notify {{firm.name}} if this status changes at any time.</p>
+
+<h2>3. Beneficial Ownership Declaration</h2>
+<p>I/We declare and confirm that I/we am/are acting on my/our own behalf and for my/our own benefit, unless otherwise disclosed in writing to {{firm.name}}. Where I/we act on behalf of a company, trust, foundation, partnership, fund, family office, nominee arrangement, or other legal structure, I/we confirm that the ultimate beneficial owner(s) have been fully and accurately disclosed to the firm. I/We confirm that no beneficial owner, controller, shareholder, director, manager, authorized signatory, principal, or underlying party has been concealed from the firm.</p>
+
+<h2>4. Nominee and Third-Party Declaration</h2>
+<p>I/We declare and confirm that I/we am/are not acting as a nominee, agent, proxy, trustee, intermediary, or front for any undisclosed third party. I/We further confirm that no undisclosed person has control over, benefits from, directs, instructs, or influences the matter, transaction, funds, assets, company, structure, or engagement for which the firm is being instructed.</p>
+
+<h2>5. Sanctions and Criminal Conduct Declaration</h2>
+<p>I/We declare and confirm that I/we, and to the best of my/our knowledge any beneficial owner, shareholder, director, manager, authorized signatory, principal, or related party, am/are not:</p>
+<ol type="a">
+  <li>subject to any sanctions list issued by the United Nations, United States, European Union, United Kingdom, UAE, or any other competent authority;</li>
+  <li>located in, resident in, incorporated in, or operating from a sanctioned or restricted jurisdiction, unless fully disclosed to the firm;</li>
+  <li>involved in money laundering, terrorist financing, fraud, bribery, corruption, tax evasion, sanctions evasion, organized crime, trafficking, cybercrime, or any other unlawful activity;</li>
+  <li>using funds, assets, documents, or corporate structures derived from criminal, unlawful, or suspicious sources.</li>
+</ol>
+<p>I/We undertake to immediately notify the firm if any sanctions, investigations, charges, restrictions, or adverse matters arise.</p>
+
+<h2>6. Source of Funds and Source of Wealth</h2>
+<p>I/We declare and confirm that all funds, assets, payments, cryptocurrencies, digital assets, property, or other value connected to the matter are derived from lawful, legitimate, and verifiable sources. I/We undertake to provide satisfactory evidence of source of funds and source of wealth upon request, including bank statements, contracts, sale agreements, audited accounts, tax records, salary records, inheritance documents, investment records, exchange records, wallet records, or any other supporting documents reasonably required by the firm.</p>
+
+<h2>7. Accuracy of Instructions</h2>
+<p>I/We confirm that all instructions given to {{firm.name}} are lawful, accurate, complete, and not intended to mislead any person, authority, bank, regulator, court, counterparty, or third party. I/We further confirm that the firm may refuse to act, suspend work, terminate the engagement, or report to the competent authority where required by law or professional obligations if the firm identifies any false information, suspicious activity, incomplete disclosure, conflict of interest, or regulatory concern.</p>
+
+<h2>8. No Illegal Purpose</h2>
+<p>I/We declare and confirm that the engagement with {{firm.name}} is not intended to facilitate, conceal, support, or assist any illegal, fraudulent, deceptive, sanctioned, or improper purpose. I/We confirm that I/we will not use the firm's services, name, address, meeting room, documents, letters, legal opinions, or professional standing for any unlawful or misleading purpose.</p>
+
+<h2>9. Authority to Instruct</h2>
+<p>Where signing on behalf of a company or entity, I/we declare and confirm that I/we have full authority to provide instructions, sign documents, submit information, and engage {{firm.name}} on behalf of the entity. I/We undertake to provide board resolutions, powers of attorney, constitutional documents, registers, ownership charts, or any other authority documents requested by the firm.</p>
+
+<h2>10. Ongoing Duty to Update</h2>
+<p>I/We acknowledge that onboarding is an ongoing obligation. I/We undertake to promptly update the firm of any change in: identity documents; address; contact details; beneficial ownership; PEP status; sanctions status; source of funds or source of wealth; corporate structure; authority to instruct; purpose or nature of the engagement; or any material information previously provided.</p>
+
+<h2>11. Consent to Collect, Process, Store, and Verify Data</h2>
+<p>I/We hereby consent to {{firm.name}} collecting, receiving, reviewing, verifying, processing, storing, using, and retaining my/our personal data, corporate data, identification documents, financial information, contact details, beneficial ownership information, source of funds/source of wealth documents, and other onboarding information for the following purposes: client identification and verification; KYC, AML, sanctions, PEP, and compliance screening; conflict checks; legal and regulatory compliance; provision of legal services; communication and administration of the engagement; record-keeping and audit purposes; reporting to competent authorities where required by law; and protecting the legal and professional interests of the firm. I/We further consent to the firm verifying the information provided through public records, databases, third-party screening providers, government sources, regulatory sources, sanctions databases, corporate registries, banks, professional advisers, or other lawful verification sources.</p>
+
+<h2>12. Consent to Share Information Where Required</h2>
+<p>I/We consent to {{firm.name}} sharing my/our information and documents where necessary or legally required with: courts, regulators, government authorities, law enforcement, free zones, registries, notaries, banks, auditors, and competent authorities; third-party compliance, KYC, AML, sanctions, or verification providers; professional advisers, consultants, or service providers assisting the firm; and counterparties, only where required for the matter and subject to applicable confidentiality obligations.</p>
+
+<h2>13. Data Retention</h2>
+<p>I/We acknowledge and agree that {{firm.name}} may retain onboarding documents, personal data, transaction records, correspondence, and compliance records for the period required by applicable law, regulation, professional rules, internal policies, or legitimate legal and compliance purposes.</p>
+
+<h2>14. Confidentiality and Professional Obligations</h2>
+<p>I/We acknowledge that the firm will treat documents and information provided as confidential, subject to applicable law, regulatory requirements, AML obligations, court orders, authority requests, conflict checks, and professional obligations.</p>
+
+<h2>15. Indemnity for False or Misleading Information</h2>
+<p>I/We agree to indemnify and hold harmless {{firm.name}}, its partners, directors, employees, consultants, and representatives from and against any loss, liability, claim, penalty, damage, cost, or expense arising from or connected with any false, inaccurate, incomplete, forged, misleading, or unlawful document, statement, instruction, representation, or omission provided by me/us.</p>
+
+<h2>16. Confirmation</h2>
+<p>I/We confirm that I/we have read, understood, and agreed to this declaration, undertaking, and consent. I/We understand that {{firm.name}} may rely on this declaration for onboarding, compliance, legal, regulatory, and professional purposes.</p>
+
+<p style="margin-top:14pt"><span class="checked">[Acknowledged]</span> The Client electronically ticked all sixteen clauses above prior to signing.</p>
+
+<div class="signatures">
+  <div class="sig-block">
+    <div class="role">Client</div>
+    <img class="sig-img" src="{{signature.dataUrl}}" alt="Client signature"/>
+    <div class="name">{{client.submitterName}}</div>
+    <div class="role">Date: {{today}}</div>
+  </div>
+  <div class="sig-block">
+    <div class="role">Authorized Staff Member</div>
+    <div style="font-style:italic;color:#555">For internal verification on receipt of original documents</div>
+    <div class="name" style="margin-top:30pt">__________________________</div>
+    <div class="role">Name &amp; Date</div>
+  </div>
+</div>
+
+<div class="audit">
+  <strong>Electronic signature audit</strong><br/>
+  Signed at: {{signature.signedAt}} (UTC)<br/>
+  IP address: {{signature.ip}}<br/>
+  User agent: {{signature.userAgent}}<br/>
+  SHA-256 of submission payload: <span style="font-family:monospace">{{signature.hash}}</span>
+</div>
+
+<div class="footer">{{firm.name}} — Client Declaration, Undertaking and Consent</div>
+
+</body></html>

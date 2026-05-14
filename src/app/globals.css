@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --shadow-line: inset 0 -1px 0 rgba(10, 31, 68, 0.06);
+  }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    @apply bg-sand text-ink-800;
+    font-feature-settings: "ss01", "cv11";
+    background-image: radial-gradient(circle at 1px 1px, rgba(10, 31, 68, 0.04) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+  h1, h2, h3, h4 { @apply tracking-tight; }
+  h1 { @apply text-3xl font-semibold; }
+  h2 { @apply text-xl font-semibold; }
+  h3 { @apply text-base font-semibold; }
+  label { @apply block text-xs font-medium text-ink-700 uppercase tracking-wider mb-1.5; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"],
+  input[type="number"], input[type="password"], input[type="url"], textarea, select {
+    @apply w-full rounded-lg border border-ink-100 bg-white px-3.5 py-2.5 text-sm text-ink-800
+           shadow-[0_1px_2px_rgba(10,31,68,0.03)] transition
+           placeholder:text-ink-300
+           focus:border-ink-600 focus:outline-none focus:ring-4 focus:ring-ink-600/10
+           disabled:bg-ink-50 disabled:text-ink-400 disabled:cursor-not-allowed;
+  }
+  textarea { @apply min-h-[88px] leading-relaxed; }
+  input[type="checkbox"], input[type="radio"] {
+    @apply h-4 w-4 rounded border-ink-200 text-ink-700 focus:ring-2 focus:ring-ink-600/20 cursor-pointer;
+  }
+  input[type="radio"] { @apply rounded-full; }
+  ::selection { @apply bg-gold/30 text-ink-900; }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium
+           transition-all duration-200 select-none
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-white shadow-[0_4px_14px_rgba(10,31,68,0.25)]
+           hover:bg-ink-700 hover:shadow-[0_6px_20px_rgba(10,31,68,0.3)] hover:-translate-y-px
+           active:translate-y-0;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-white shadow-[0_4px_14px_rgba(184,152,90,0.3)]
+           hover:bg-gold-600 hover:shadow-[0_6px_20px_rgba(184,152,90,0.4)] hover:-translate-y-px;
+  }
+  .btn-ghost {
+    @apply btn bg-white border border-ink-100 text-ink-700
+           hover:border-ink-300 hover:bg-ink-50 hover:text-ink-900;
+  }
+  .btn-link {
+    @apply text-sm font-medium text-ink-700 hover:text-ink-900 underline underline-offset-4 decoration-ink-300 hover:decoration-ink-700 transition;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl border border-ink-100/70 shadow-card;
+  }
+  .card-body { @apply p-7; }
+  .card-tight { @apply p-5; }
+
+  /* Form helpers */
+  .field-error { @apply text-red-600 text-xs mt-1.5 flex items-start gap-1; }
+  .field-help { @apply text-xs text-ink-400 mt-1.5; }
+
+  /* Section title with gold underline */
+  .section-title {
+    @apply text-lg font-semibold text-ink-900 relative pb-3 mb-5;
+  }
+  .section-title::after {
+    content: "";
+    @apply absolute left-0 bottom-0 w-10 h-px bg-gold;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .badge-pending { @apply badge bg-ink-50 text-ink-600 ring-1 ring-inset ring-ink-200; }
+  .badge-opened { @apply badge bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200; }
+  .badge-submitted { @apply badge bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200; }
+  .badge-sent { @apply badge bg-emerald-600/10 text-emerald-700 ring-1 ring-inset ring-emerald-300; }
+
+  /* Wordmark */
+  .wordmark {
+    @apply font-serif italic text-ink-900;
+    font-feature-settings: "ss01" on, "lnum" on;
+  }
+
+  /* Subtle "premium" hairline divider */
+  .divider-gold {
+    @apply h-px w-12 bg-gold my-3;
+  }
+
+  /* Brand panel (used in split-screen layouts) */
+  .brand-panel {
+    @apply relative overflow-hidden;
+    background: linear-gradient(135deg, #06163a 0%, #0a1f44 50%, #132a4d 100%);
+  }
+  .brand-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(184,152,90,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(184,152,90,0.06) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .brand-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  /* Stat tile */
+  .stat {
+    @apply card card-tight flex items-center justify-between gap-4;
+  }
+  .stat-label { @apply text-xs uppercase tracking-wider text-ink-400 font-medium; }
+  .stat-value { @apply font-serif text-3xl text-ink-900 leading-none mt-1; }
+
+  /* Step indicator */
+  .step {
+    @apply flex items-center gap-2 text-xs font-medium tracking-wide uppercase text-ink-300;
+  }
+  .step.active { @apply text-ink-900; }
+  .step.done { @apply text-gold-700; }
+  .step-dot { @apply w-1.5 h-1.5 rounded-full bg-ink-200; }
+  .step.active .step-dot { @apply bg-ink-900; }
+  .step.done .step-dot { @apply bg-gold; }
+
+  /* Subtle table */
+  .table-modern { @apply w-full text-sm; }
+  .table-modern thead tr {
+    @apply text-[11px] uppercase tracking-wider text-ink-400 font-medium border-b border-ink-100;
+  }
+  .table-modern thead th { @apply py-3 px-4 text-left font-medium; }
+  .table-modern tbody tr { @apply border-b border-ink-50 hover:bg-ink-50/40 transition-colors; }
+  .table-modern tbody td { @apply py-3.5 px-4 text-ink-700 align-middle; }
+  .table-modern tbody tr:last-child { @apply border-0; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  /* Gold-leaf metallic gradient text */
+  .gold-leaf {
+    background: linear-gradient(
+      120deg,
+      #8a6b30 0%,
+      #b8985a 20%,
+      #e8d49a 40%,
+      #b8985a 55%,
+      #76603a 70%,
+      #b8985a 85%,
+      #d4b874 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: shimmer 8s ease-in-out infinite;
+  }
+
+  /* Ink gradient for headlines */
+  .ink-leaf {
+    background: linear-gradient(180deg, #0a1f44 0%, #06163a 60%, #1c3760 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Animated drawing line */
+  .draw-line {
+    position: relative;
+    display: inline-block;
+  }
+  .draw-line::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -8px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #b8985a, transparent);
+    transform-origin: center;
+    animation: drawLine 1.6s ease-out forwards;
+  }
+
+  /* Slow vertical float for decorative elements */
+  .float-slow { animation: floatSlow 8s ease-in-out infinite; }
+  .float-slower { animation: floatSlow 14s ease-in-out infinite; }
+
+  /* Twinkle for sparkles */
+  .twinkle { animation: twinkle 3s ease-in-out infinite; }
+  .twinkle-2 { animation: twinkle 4s ease-in-out infinite 0.7s; }
+  .twinkle-3 { animation: twinkle 5s ease-in-out infinite 1.3s; }
+
+  /* Subtle parchment noise overlay */
+  .parchment-noise {
+    position: relative;
+  }
+  .parchment-noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 0.04 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes shimmer { 0%, 100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
+@keyframes drawLine { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes floatSlow { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+@keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(0.9) } 50% { opacity: 1; transform: scale(1.1) } }
+@keyframes spinSlow { from { transform: rotate(0) } to { transform: rotate(360deg) } }
+.spin-slow { animation: spinSlow 60s linear infinite; }
